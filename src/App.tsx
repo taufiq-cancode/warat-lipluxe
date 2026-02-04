@@ -10,12 +10,18 @@ import Checkout from './pages/Checkout';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Profile from './pages/Profile';
+import Privacy from './pages/Privacy';
+import Shipping from './pages/Shipping';
+import FAQ from './pages/FAQ';
+import NotFound from './pages/NotFound';
 import { CartProvider } from './context/CartContext';
+import ScrollToTop from './components/utils/ScrollToTop';
 
 function App() {
   return (
     <CartProvider>
       <Router>
+        <ScrollToTop />
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
@@ -28,6 +34,10 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/account" element={<Profile />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/shipping" element={<Shipping />} />
+            <Route path="/faq" element={<FAQ />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </Router>
