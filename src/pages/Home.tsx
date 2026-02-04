@@ -1,48 +1,14 @@
 import { Link } from 'react-router-dom';
 import Button from '../components/ui/Button';
 import ProductCard from '../components/products/ProductCard';
-import type { Product } from '../types';
+
 import hero1 from '../assets/images/hero-1.jpg';
 import hero2 from '../assets/images/hero-2.jpg';
 import hero3 from '../assets/images/hero-3.jpg';
 
 // Dummy data
-const MATCHING_PRODUCTS: Product[] = [
-    {
-        id: '1',
-        name: 'Velvet Rose',
-        description: 'A rich, deep floral pink with a matte finish.',
-        price: 15000,
-        image: 'https://images.unsplash.com/photo-1586495777744-4413f21062dc?auto=format&fit=crop&q=80&w=800',
-        category: 'Matte Lipstick',
-        isNew: true,
-    },
-    {
-        id: '2',
-        name: 'Golden Hour',
-        description: 'Shimmering gloss that captures the sunset.',
-        price: 12000,
-        image: 'https://images.unsplash.com/photo-1625093742435-09c6920b7576?auto=format&fit=crop&q=80&w=800',
-        category: 'Lip Gloss',
-    },
-    {
-        id: '3',
-        name: 'Classic Red',
-        description: 'The timeless bold red for every occasion.',
-        price: 15000,
-        image: 'https://images.unsplash.com/photo-1542452255191-c85fe1c36b5e?auto=format&fit=crop&q=80&w=800',
-        category: 'Satin Lipstick',
-        isNew: true,
-    },
-    {
-        id: '4',
-        name: 'Nude Petal',
-        description: 'Soft, understated elegance for daily wear.',
-        price: 13500,
-        image: 'https://images.unsplash.com/photo-1571781535014-53bd4418b6ec?auto=format&fit=crop&q=80&w=800',
-        category: 'Cream Lipstick',
-    },
-];
+import { PRODUCTS } from '../data/products';
+
 
 export default function Home() {
     return (
@@ -97,7 +63,7 @@ export default function Home() {
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                        {MATCHING_PRODUCTS.map((product) => (
+                        {PRODUCTS.slice(0, 4).map((product) => (
                             <ProductCard key={product.id} product={product} />
                         ))}
                     </div>
