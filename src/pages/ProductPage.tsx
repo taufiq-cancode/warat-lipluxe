@@ -2,19 +2,22 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { PRODUCTS } from '../data/products';
 import Button from '../components/ui/Button';
-import { Star, Minus, Plus, Heart } from 'lucide-react'; // Added icons
+import { useCart } from '../context/CartContext';
+import { Star, Minus, Plus, Heart, ShoppingBag, Check } from 'lucide-react';
 import clsx from 'clsx';
 import type { Product } from '../types';
 
 export default function ProductPage() {
     const { id } = useParams<{ id: string }>();
+    const { addItem } = useCart();
     const [product, setProduct] = useState<Product | undefined>(undefined);
     const [selectedShade, setSelectedShade] = useState<string>('');
     const [quantity, setQuantity] = useState(1);
     const [activeImage, setActiveImage] = useState(0);
+    const [isAdding, setIsAdding] = useState(false);
+    const [added, setAdded] = useState(false);
 
     useEffect(() => {
-        // Simulate fetch
         const found = PRODUCTS.find(p => p.id === id);
         setProduct(found);
         if (found?.shades && found.shades.length > 0) {
@@ -23,11 +26,21 @@ export default function ProductPage() {
     }, [id]);
 
     if (!product) {
-        return <div className="min-h-screen flex items-center justify-center">Loading...</div>; // Or NotFound
+        return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
     }
 
     const handleQuantityChange = (delta: number) => {
         setQuantity(prev => Math.max(1, prev + delta));
+    };
+
+    const handleAddToCart = () => {
+        setIsAdding(true);
+        addItem(product, quantity, selectedShade);
+        setTimeout(() => {
+            setIsAdding(false);
+            setAdded(true);
+            setTimeout(() => setAdded(false), 2000);
+        }, 500);
     };
 
     return (
@@ -111,7 +124,15 @@ export default function ProductPage() {
                             <span className="flex-1 text-center font-medium">{quantity}</span>
                             <button onClick={() => handleQuantityChange(1)} className="w-10 h-full flex items-center justify-center hover:bg-gray-50"><Plus size={16} /></button>
                         </div>
-                        <Button size="md" className="flex-1">Add to Cart</Button>
+                        <Button
+                            size="md"
+                            className="flex-1 flex items-center justify-center gap-2"
+                            onClick={handleAddToCart}
+                            disabled={isAdding}
+                        >
+                            {added ? <Check size={20} /> : <ShoppingBag size={20} />}
+                            {isAdding ? 'Adding...' : added ? 'Added to Bag' : 'Add to Cart'}
+                        </Button>
                         <button className="h-11 w-11 flex items-center justify-center border border-gray-300 rounded-sm hover:border-primary-500 hover:text-primary-500 transition-colors">
                             <Heart size={20} />
                         </button>

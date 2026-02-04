@@ -18,32 +18,32 @@ export default function Checkout() {
                         <div className="grid grid-cols-2 gap-4">
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-1">First Name</label>
-                                <input type="text" className="w-full border-gray-300 rounded-sm focus:ring-primary-500 focus:border-primary-500" />
+                                <input type="text" className="w-full h-12 px-4 border border-gray-400 rounded-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none" />
                             </div>
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
-                                <input type="text" className="w-full border-gray-300 rounded-sm focus:ring-primary-500 focus:border-primary-500" />
+                                <input type="text" className="w-full h-12 px-4 border border-gray-400 rounded-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none" />
                             </div>
                         </div>
 
                         <div>
                             <label className="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
-                            <input type="email" className="w-full border-gray-300 rounded-sm focus:ring-primary-500 focus:border-primary-500" />
+                            <input type="email" className="w-full h-12 px-4 border border-gray-400 rounded-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none" />
                         </div>
 
                         <div>
                             <label className="block text-sm font-medium text-gray-700 mb-1">Address</label>
-                            <input type="text" className="w-full border-gray-300 rounded-sm focus:ring-primary-500 focus:border-primary-500" />
+                            <input type="text" className="w-full h-12 px-4 border border-gray-400 rounded-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none" />
                         </div>
 
                         <div className="grid grid-cols-2 gap-4">
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-1">City</label>
-                                <input type="text" className="w-full border-gray-300 rounded-sm focus:ring-primary-500 focus:border-primary-500" />
+                                <input type="text" className="w-full h-12 px-4 border border-gray-400 rounded-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none" />
                             </div>
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-1">State</label>
-                                <input type="text" className="w-full border-gray-300 rounded-sm focus:ring-primary-500 focus:border-primary-500" />
+                                <input type="text" className="w-full h-12 px-4 border border-gray-400 rounded-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none" />
                             </div>
                         </div>
 

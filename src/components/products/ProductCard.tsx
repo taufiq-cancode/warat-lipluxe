@@ -1,12 +1,21 @@
 import { Link } from 'react-router-dom';
 import type { Product } from '../../types';
 import Button from '../ui/Button';
+import { useCart } from '../../context/CartContext';
+import { ShoppingBag } from 'lucide-react';
 
 interface ProductCardProps {
     product: Product;
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
+    const { addItem } = useCart();
+
+    const handleAddToCart = (e: React.MouseEvent) => {
+        e.preventDefault(); // Prevent navigating if wrapped in Link (though button is separate usually)
+        addItem(product, 1);
+    };
+
     return (
         <div className="group relative">
             <div className="aspect-[3/4] overflow-hidden bg-gray-100 rounded-sm">
@@ -32,8 +41,14 @@ export default function ProductCard({ product }: ProductCardProps) {
                 <p className="mt-1 text-gray-500 italic text-sm">{product.category}</p>
                 <p className="mt-2 font-medium">₦{product.price.toLocaleString()}</p>
 
-                <div className="mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0">
-                    <Button variant="outline" size="sm" className="w-full">
+                <div className="mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0 w-full px-4">
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        className="w-full flex items-center justify-center gap-2"
+                        onClick={handleAddToCart}
+                    >
+                        <ShoppingBag size={16} />
                         Add to Cart
                     </Button>
                 </div>

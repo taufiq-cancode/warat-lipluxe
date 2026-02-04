@@ -21,9 +21,9 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
                             'border border-secondary text-secondary hover:bg-secondary hover:text-white': variant === 'outline',
                             'text-secondary hover:bg-primary-50': variant === 'ghost',
 
-                            'h-9 px-4 text-xs': size === 'sm',
-                            'h-11 px-8 text-sm': size === 'md',
-                            'h-14 px-10 text-base': size === 'lg',
+                            'h-11 px-5 text-xs': size === 'sm',
+                            'h-14 p-3 text-sm': size === 'md',
+                            'h-16 px-12 text-base font-bold': size === 'lg',
                         },
                         className
                     )

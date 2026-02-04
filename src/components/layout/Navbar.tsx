@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ShoppingBag, User, Search, Menu, X } from 'lucide-react';
+import { useCart } from '../../context/CartContext';
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
+    const { totalItems } = useCart();
     const location = useLocation();
 
     useEffect(() => {
@@ -25,17 +27,18 @@ export default function Navbar() {
     return (
         <nav
             className={twMerge(
-                'fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent',
-                isScrolled ? 'bg-white/80 backdrop-blur-md py-4 shadow-sm border-primary-100' : 'bg-transparent py-6'
+                'fixed top-0 left-0 right-0 z-[60] transition-all duration-300 border-b',
+                isScrolled || isOpen ? 'bg-white py-4 shadow-sm border-primary-100' : 'bg-transparent py-6 border-transparent'
             )}
         >
             <div className="container mx-auto px-4 flex items-center justify-between">
                 {/* Mobile Menu Button */}
                 <button
-                    className="lg:hidden text-secondary hover:text-primary-600 transition-colors"
+                    className="lg:hidden text-secondary p-2 -ml-2 hover:text-primary-600 transition-colors z-[70]"
                     onClick={() => setIsOpen(!isOpen)}
+                    aria-label="Toggle menu"
                 >
-                    {isOpen ? <X size={24} /> : <Menu size={24} />}
+                    {isOpen ? <X size={28} /> : <Menu size={28} />}
                 </button>
 
                 {/* Logo */}
@@ -52,36 +55,40 @@ export default function Navbar() {
                 </div>
 
                 {/* Actions */}
-                <div className="flex items-center space-x-4">
+                <div className="flex items-center space-x-2 sm:space-x-4">
                     <button className="text-secondary hover:text-primary-600 transition-colors">
                         <Search size={22} strokeWidth={1.5} />
                     </button>
                     <Link to="/account" className="hidden sm:block text-secondary hover:text-primary-600 transition-colors">
                         <User size={22} strokeWidth={1.5} />
                     </Link>
-                    <Link to="/cart" className="relative text-secondary hover:text-primary-600 transition-colors group">
+                    <Link to="/cart" className="relative text-secondary hover:text-primary-600 transition-colors group p-2">
                         <ShoppingBag size={22} strokeWidth={1.5} />
-                        <span className="absolute -top-1 -right-1 bg-primary-500 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">
-                            0
-                        </span>
+                        {totalItems > 0 && (
+                            <span className="absolute top-1 right-1 bg-primary-500 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">
+                                {totalItems}
+                            </span>
+                        )}
                     </Link>
                 </div>
             </div>
 
-            {/* Mobile Menu */}
+            {/* Mobile Menu Overlay */}
             <div
                 className={clsx(
-                    'lg:hidden fixed inset-0 bg-white z-40 transition-transform duration-300 pt-24 px-6',
+                    'lg:hidden fixed inset-0 bg-white z-[55] transition-transform duration-300 ease-in-out',
                     isOpen ? 'translate-x-0' : '-translate-x-full'
                 )}
             >
-                <div className="flex flex-col space-y-6 text-xl font-serif">
-                    <MobileNavLink to="/">Home</MobileNavLink>
-                    <MobileNavLink to="/shop">Shop</MobileNavLink>
-                    <MobileNavLink to="/story">Our Story</MobileNavLink>
-                    <MobileNavLink to="/contact">Get in Touch</MobileNavLink>
-                    <hr className="border-primary-100" />
-                    <MobileNavLink to="/account">My Account</MobileNavLink>
+                <div className="flex flex-col h-full pt-24 px-6 overflow-y-auto">
+                    <div className="flex flex-col space-y-6 text-xl font-serif">
+                        <MobileNavLink to="/">Home</MobileNavLink>
+                        <MobileNavLink to="/shop">Shop</MobileNavLink>
+                        <MobileNavLink to="/story">Our Story</MobileNavLink>
+                        <MobileNavLink to="/contact">Get in Touch</MobileNavLink>
+                        <hr className="border-primary-100" />
+                        <MobileNavLink to="/account">My Account</MobileNavLink>
+                    </div>
                 </div>
             </div>
         </nav>

@@ -31,9 +31,9 @@ export default function Home() {
                             <Link to="/shop">
                                 <Button size="lg" className="shadow-lg shadow-primary-500/30">Shop Now</Button>
                             </Link>
-                            <Link to="/story">
+                            {/* <Link to="/story">
                                 <Button variant="outline" size="lg">Our Story</Button>
-                            </Link>
+                            </Link> */}
                         </div>
                     </div>
 
