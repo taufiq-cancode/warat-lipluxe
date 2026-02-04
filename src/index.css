@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-primary-50: #FBF7E6;
+  --color-primary-100: #F5ECDB;
+  --color-primary-200: #EAD4B4;
+  --color-primary-300: #DFBC8D;
+  --color-primary-400: #D4A566;
+  --color-primary-500: #D4AF37;
+  --color-primary-600: #AA8C2C;
+  --color-primary-700: #806921;
+  --color-primary-800: #554616;
+  --color-primary-900: #2B230B;
+
+  --color-secondary: #1A1A1A;
+  --color-secondary-light: #333333;
+
+  --color-accent: #E8C4C4;
+  --color-accent-dark: #D1A3A3;
+
+  /* Fonts */
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+
+  /* Container (Approximation for v4) */
+  --container-2xl: 1400px;
+}
+
+@layer base {
+  :root {
+    --background: 255 255 255;
+    --foreground: 26 26 26;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased text-secondary bg-white selection:bg-primary-200 selection:text-secondary;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
