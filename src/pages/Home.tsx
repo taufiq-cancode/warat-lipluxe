@@ -2,6 +2,9 @@ import { Link } from 'react-router-dom';
 import Button from '../components/ui/Button';
 import ProductCard from '../components/products/ProductCard';
 import type { Product } from '../types';
+import hero1 from '../assets/images/hero-1.jpg';
+import hero2 from '../assets/images/hero-2.jpg';
+import hero3 from '../assets/images/hero-3.jpg';
 
 // Dummy data
 const MATCHING_PRODUCTS: Product[] = [
@@ -45,30 +48,42 @@ export default function Home() {
     return (
         <div className="flex flex-col">
             {/* Hero Section */}
-            <section className="relative h-[90vh] flex items-center justify-center overflow-hidden">
-                {/* Background Image */}
-                <div className="absolute inset-0 z-0">
-                    <img
-                        src="https://images.unsplash.com/photo-1617395085375-7b643a08d234?auto=format&fit=crop&q=80&w=1920"
-                        alt="Warat Lipluxe Hero"
-                        className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-black/20" /> {/* Overlay */}
-                </div>
+            <section className="relative min-h-[90vh] bg-primary-50">
+                <div className="container mx-auto px-4 h-full flex flex-col lg:flex-row items-center py-12 lg:py-0">
 
-                {/* Content */}
-                <div className="relative z-10 text-center text-white px-4">
-                    <h1 className="text-5xl md:text-7xl font-serif font-bold tracking-tight mb-6 animate-fade-in-up">
-                        Embrace Your Vibrance
-                    </h1>
-                    <p className="text-lg md:text-xl font-light mb-8 max-w-2xl mx-auto tracking-wide backdrop-blur-sm p-4 rounded-lg">
-                        Experience the perfect blend of color, care, and long-lasting wear with our premium collection.
-                    </p>
-                    <div className="flex justify-center gap-4">
-                        <Link to="/shop">
-                            <Button size="lg" className="bg-white text-secondary hover:bg-primary-50">Shop Collection</Button>
-                        </Link>
+                    {/* Text Content */}
+                    <div className="lg:w-1/2 flex flex-col justify-center items-start lg:pr-12 mb-12 lg:mb-0 z-10">
+                        <span className="text-primary-600 font-medium tracking-widest uppercase mb-4 animate-fade-in">New Collection</span>
+                        <h1 className="text-5xl lg:text-7xl font-serif font-bold text-secondary mb-6 leading-tight animate-fade-in-up">
+                            Unleash Your <br />
+                            <span className="text-primary-500">Inner Glow</span>
+                        </h1>
+                        <p className="text-lg text-gray-600 mb-8 max-w-lg leading-relaxed animate-fade-in-up delay-100">
+                            Discover the perfect blend of vibrant color and nourishing care. Designed for the modern woman who deserves it all.
+                        </p>
+                        <div className="flex gap-4 animate-fade-in-up delay-200">
+                            <Link to="/shop">
+                                <Button size="lg" className="shadow-lg shadow-primary-500/30">Shop Now</Button>
+                            </Link>
+                            <Link to="/story">
+                                <Button variant="outline" size="lg">Our Story</Button>
+                            </Link>
+                        </div>
                     </div>
+
+                    {/* Image Grid */}
+                    <div className="lg:w-1/2 relative h-[500px] lg:h-[800px] w-full">
+                        <div className="absolute top-10 right-0 w-[65%] h-[70%] bg-white p-2 shadow-2xl rounded-sm transform rotate-3 hover:rotate-0 transition-transform duration-500 z-10">
+                            <img src={hero1} alt="Warat Lipluxe Model" className="w-full h-full object-cover rounded-sm" />
+                        </div>
+                        <div className="absolute bottom-10 left-0 w-[55%] h-[60%] bg-white p-2 shadow-xl rounded-sm transform -rotate-6 hover:rotate-0 transition-transform duration-500 z-20">
+                            <img src={hero2} alt="Warat Lipluxe Product" className="w-full h-full object-cover rounded-sm" />
+                        </div>
+                        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[40%] h-[40%] bg-white p-2 shadow-lg rounded-full overflow-hidden border-4 border-white z-30">
+                            <img src={hero3} alt="Lip Detail" className="w-full h-full object-cover" />
+                        </div>
+                    </div>
+
                 </div>
             </section>
 
@@ -99,9 +114,9 @@ export default function Home() {
             <section className="py-20 bg-primary-50">
                 <div className="container mx-auto px-4 flex flex-col md:flex-row items-center gap-12">
                     <div className="md:w-1/2">
-                        <div className="aspect-square bg-gray-200 overflow-hidden relative rounded-sm">
+                        <div className="aspect-square bg-white p-2 shadow-lg rotate-2 hover:rotate-0 transition-transform duration-500">
                             <img
-                                src="https://images.unsplash.com/photo-1596704017235-d96852bb9448?auto=format&fit=crop&q=80&w=800"
+                                src={hero3} /* Repurposed hero image for consistency */
                                 alt="Our Philosophy"
                                 className="w-full h-full object-cover"
                             />
@@ -113,7 +128,7 @@ export default function Home() {
                             At Warat Lipluxe, we believe that beauty is a form of self-expression. Our formulas are crafted with nourishing ingredients to ensure that your lips not only look stunning but feel healthy and hydrated all day long.
                         </p>
                         <p className="text-gray-600 leading-relaxed mb-8">
-                            Vegan, cruelty-free, and designed for every skin tone. We are committed to sustainable beauty that doesn't compromise on quality/luxury.
+                            Vegan, cruelty-free, and designed for every skin tone. We are committed to sustainable beauty that doesn't compromise on luxury.
                         </p>
                         <Link to="/story">
                             <Button variant="secondary">Read Our Story</Button>
@@ -132,7 +147,7 @@ export default function Home() {
                             { text: "Finally a matte lipstick that doesn't dry out my lips. Absolutely in love with the shades!", author: "Chioma E." },
                             { text: "Luxury quality at a fair price. The packaging is just gorgeous.", author: "Sarah W." }
                         ].map((review, i) => (
-                            <div key={i} className="bg-gray-50 p-8 rounded-sm">
+                            <div key={i} className="bg-gray-50 p-8 rounded-sm hover:shadow-md transition-shadow">
                                 <div className="text-primary-500 mb-4 flex justify-center">
                                     {'★'.repeat(5)}
                                 </div>

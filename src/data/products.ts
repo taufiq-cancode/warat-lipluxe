@@ -6,7 +6,7 @@ export const PRODUCTS: Product[] = [
         name: 'Velvet Rose',
         description: 'A rich, deep floral pink with a matte finish. Long-lasting wear without drying.',
         price: 15000,
-        image: 'https://images.unsplash.com/photo-1586495777744-4413f21062dc?auto=format&fit=crop&q=80&w=800',
+        image: 'https://images.unsplash.com/photo-1629198688000-71f23e745b6e?auto=format&fit=crop&q=80&w=800', // Pink lipstick
         category: 'Matte Lipstick',
         shades: [
             { name: 'Velvet Rose', hex: '#B05E5E' },
@@ -20,7 +20,7 @@ export const PRODUCTS: Product[] = [
         name: 'Golden Hour',
         description: 'Shimmering gloss that captures the sunset. Non-sticky formula with vitamin E.',
         price: 12000,
-        image: 'https://images.unsplash.com/photo-1625093742435-09c6920b7576?auto=format&fit=crop&q=80&w=800',
+        image: 'https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&q=80&w=800', // Golden gloss in tube
         category: 'Lip Gloss',
         shades: [
             { name: 'Golden Hour', hex: '#FFD700' },
@@ -32,7 +32,7 @@ export const PRODUCTS: Product[] = [
         name: 'Classic Red',
         description: 'The timeless bold red for every occasion. Highly pigmented satin finish.',
         price: 15000,
-        image: 'https://images.unsplash.com/photo-1542452255191-c85fe1c36b5e?auto=format&fit=crop&q=80&w=800',
+        image: 'https://images.unsplash.com/photo-1629198781665-69bc3c69c656?auto=format&fit=crop&q=80&w=800', // Red lipstick
         category: 'Satin Lipstick',
         shades: [
             { name: 'Classic Red', hex: '#DC143C' },
@@ -45,7 +45,7 @@ export const PRODUCTS: Product[] = [
         name: 'Nude Petal',
         description: 'Soft, understated elegance for daily wear. Creamy texture.',
         price: 13500,
-        image: 'https://images.unsplash.com/photo-1571781535014-53bd4418b6ec?auto=format&fit=crop&q=80&w=800',
+        image: 'https://images.unsplash.com/photo-1629198713076-7848600d5927?auto=format&fit=crop&q=80&w=800', // Nude lipstick
         category: 'Cream Lipstick',
         shades: [
             { name: 'Nude Petal', hex: '#E6C2B0' },
@@ -57,7 +57,7 @@ export const PRODUCTS: Product[] = [
         name: 'Nightshade',
         description: 'A daring purple for the bold at heart.',
         price: 15000,
-        image: 'https://images.unsplash.com/photo-1617395085375-7b643a08d234?auto=format&fit=crop&q=80&w=800',
+        image: 'https://images.unsplash.com/photo-1629198727546-f9a8383e5868?auto=format&fit=crop&q=80&w=800', // Dark lipstick
         category: 'Matte Lipstick',
         shades: [
             { name: 'Nightshade', hex: '#4B0082' }
@@ -68,7 +68,7 @@ export const PRODUCTS: Product[] = [
         name: 'Sugar Pop',
         description: 'Fun, bright pink gloss to light up your smile.',
         price: 12000,
-        image: 'https://images.unsplash.com/photo-1627961226068-d083112bd78c?auto=format&fit=crop&q=80&w=800',
+        image: 'https://images.unsplash.com/photo-1588147754630-b3860bb3f211?auto=format&fit=crop&q=80&w=800', // Pink liquid lip
         category: 'Lip Gloss',
         shades: [
             { name: 'Sugar Pop', hex: '#FF69B4' }
